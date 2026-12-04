@@ -1,6 +1,6 @@
 # BrainGlobe Atlas Search
 
-This is an entirely vibe coded search interface for the BrainGlobe atlases. It provides viewer and download links to each atlas along with a convenient interface for searching for regions. 
+This is an experimental search interface for the BrainGlobe atlases. It provides viewer and download links to each atlas along with a convenient interface for searching for regions. 
 
 
 
