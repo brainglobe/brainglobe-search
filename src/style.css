@@ -90,39 +90,10 @@ button, input, select { font: inherit; color: inherit; }
 
 .page { max-width: 88rem; margin: 0 auto; padding: 0 1rem; }
 
-/* header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--on-background);
-  box-shadow: 0 0.125rem 0.25rem 0 var(--shadow);
-}
-.header-inner {
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-  height: 4rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font-size: 1.25rem; white-space: nowrap; }
-.brand:hover { color: var(--text); text-decoration: none; }
-.site-nav { display: flex; gap: 0.25rem; margin: 0 auto; overflow-x: auto; }
-.site-nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-  padding: 0.25rem 0.4rem;
-  border-bottom: max(3px, 0.1875rem) solid transparent;
-  white-space: nowrap;
-}
-.site-nav a:hover { color: var(--link-hover); border-bottom-color: var(--link-hover); }
-.site-nav a.active { color: var(--primary); border-bottom-color: var(--primary); }
+.footer-actions { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
 .icon-link { color: var(--text-muted); display: flex; }
 .icon-link:hover { color: var(--link-hover); }
-.theme-toggle { border: 0; background: none; padding: 0.25rem; cursor: pointer; margin-left: auto; }
-.site-nav + .theme-toggle { margin-left: 0; }
+.theme-toggle { border: 0; background: none; padding: 0.25rem; cursor: pointer; }
 .theme-toggle svg { display: none; }
 .theme-toggle[data-mode="system"] .i-system,
 .theme-toggle[data-mode="light"] .i-light,
@@ -142,7 +113,7 @@ main.page { padding-top: 2rem; }
 .with-sidebar { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; }
 .with-sidebar.detail { grid-template-columns: minmax(0, 1fr) 15rem; }
 .content { min-width: 0; max-width: 60rem; }
-.sidebar, .toc { position: sticky; top: 5rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto; }
+.sidebar, .toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
 .sidebar { border-right: 1px solid var(--border); padding-right: 1.25rem; }
 .toc { border-left: 1px solid var(--border); padding-left: 1rem; font-size: 0.9rem; }
 .sidebar h2, .toc h2 { font-size: 1rem; margin: 0 0 0.5rem; }
@@ -416,8 +387,6 @@ table.meta td { overflow-wrap: anywhere; }
   .sidebar { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
   .facet-list { max-height: 12rem; overflow-y: auto; }
   .toc { display: none; }
-  .site-nav a:not(.active) { display: none; }
-  .header-inner { gap: 1rem; }
   h1 { font-size: 1.85rem; }
   .atlas-picker { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; padding: 0.75rem; }
   .atlas-picker > label:not(:first-child), .atlas-picker > .label { margin-top: 0.5rem; }
