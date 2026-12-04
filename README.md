@@ -1,45 +1,10 @@
 # BrainGlobe Atlas Search
 
-A static website for finding [BrainGlobe](https://brainglobe.info) atlases, viewing them in
-[neuroglancer](https://github.com/google/neuroglancer), and downloading their components.
+This is an entirely vibe coded search interface for the BrainGlobe atlases. It provides viewer and download links to each atlas along with a convenient interface for searching for regions. 
 
-- **Search** across atlas name, species (latin or common name), category, description,
-  citation, links, coordinate space, component names, and **brain-region names/acronyms**.
-  Filter by species, and by resolution with a range slider showing how many atlases exist at each resolution.
-- **One page per atlas** (e.g. `allen_mouse`). A single resolution dropdown at the top drives
-  the downloads, code snippets and metadata, and shows the full atlas name
-  (`allen_mouse_25um`) with a copy button. Atlases that belong to one collection (e.g. the eight
-  ADMBA developmental stages) are switched with an atlas dropdown next to it.
-- **View** any atlas in neuroglancer using the state file BrainGlobe publishes for it
-  (`ng_state_files/<atlas>.json`), which streams every resolution level.
-- **Download** the template, annotation, hemisphere map and ontology separately:
 
-  | Component | Formats |
-  |---|---|
-  | Template, annotation, hemisphere map | TIFF, NIfTI (`.nii.gz`), NRRD, OME-Zarr (`.zip`, optionally with every pyramid level) |
-  | Ontology (terminology) | CSV (original), JSON (`structures.json` style), ITK-SNAP label file, 3D Slicer colour table |
 
-Everything runs in the browser. There is no backend: volumes are read chunk-by-chunk straight
-from the public BrainGlobe S3 bucket (OME-Zarr v0.5 / zarr v3) and converted client-side. On
-Chromium browsers (Chrome, Edge) exports are streamed directly to disk via the File System
-Access API, so even multi-GB volumes (e.g. 10 µm annotations) work; other browsers assemble the
-file in memory.
-
-## How it works
-
-```
-scripts/build_index.py   crawl s3://brainglobe/atlas -> public/data/index.json
-                         (+ public/data/terminologies/*.json)
-src/search.js            query parsing, ranking, facets
-src/neuroglancer.js      neuroglancer links (published state files)
-src/slice.js             coronal section previews
-src/export/formats.js    TIFF/BigTIFF, NIfTI-1 and NRRD header writers
-src/export/zip.js        streaming ZIP64 writer (for OME-Zarr)
-src/export/export.js     stream zarr chunks -> planes -> file
-src/export/sink.js       save to disk (File System Access) or Blob, optional gzip
-src/export/ontology.js   terminology converters
-src/main.js              UI
-```
+## Development
 
 The index builder reads `atlases/last_versions.conf`, every atlas `manifest.json`, the OME-Zarr
 metadata of each template/annotation/hemisphere store, every `terminology.csv`, and the
@@ -47,28 +12,6 @@ descriptions on the [atlas details](https://brainglobe.info/documentation/braing
 documentation page. It also samples each template to set a sensible neuroglancer contrast range.
 It needs only the Python standard library (plus optional `numpy` and `zstandard` for contrast
 ranges and previews).
-
-Each atlas page shows a coronal section of the template and annotation. Because zarr chunks are
-3D, reading even one plane means downloading every chunk it crosses (hundreds of MB for atlases
-stored at a single resolution), so the builder reads each plane once and writes a small preview
-(`public/data/previews/*.json`, ~20–120 KB: a contrast-scaled template plane and the annotation
-labels). Previews are named after the store versions; existing ones are reused, and CI caches
-them between runs.
-
-### Coordinate conventions
-
-BrainGlobe arrays are `(z, y, x)` with an orientation string giving the origin of each axis
-(e.g. `asr`: anterior, superior, right). Exports keep the voxel order unchanged:
-
-- **TIFF**: multi-page stack, one page per `z` slice; ImageJ metadata (µm spacing) for
-  8/16-bit and float data, `tifffile` shape metadata otherwise. `tifffile.imread` returns exactly
-  the BrainGlobe array.
-- **NIfTI / NRRD**: axes `(i, j, k) = (x, y, z)`, with a qform/sform (NIfTI) or space directions
-  (NRRD) mapping voxels to RAS+ millimetres derived from the orientation string, so
-  the volumes open correctly oriented in ITK-SNAP, 3D Slicer, FSL, ANTs, etc.
-- **OME-Zarr**: the original store (chosen level, or all levels), zipped without recompression.
-
-## Development
 
 ```bash
 npm install
